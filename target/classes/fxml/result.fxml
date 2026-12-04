@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.typemaster.controller.ResultController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <VBox spacing="2">
+                <Label text="TypeMaster" styleClass="brand-title"/>
+                <Label text="Test Result Summary" styleClass="brand-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="History &amp; Leaderboard" onAction="#handleViewHistory" styleClass="btn-outline"/>
+            <Button text="Back to Home" onAction="#handleBackHome" styleClass="btn-outline"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" maxWidth="880" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="28" right="32" bottom="28" left="32"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="3">
+                    <Label text="Typing Test Complete!" styleClass="section-title"/>
+                    <Label fx:id="passageSummaryLabel" text="Passage · Medium · Standard" styleClass="brand-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="personalBestBadge" text="NEW PERSONAL BEST!" styleClass="badge-gold"
+                       managed="false" visible="false"/>
+            </HBox>
+
+            <!-- Primary Result Metrics -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="NET WPM" styleClass="stat-label"/>
+                    <Label fx:id="netWpmLabel" text="0.0" styleClass="stat-value-accent"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="ACCURACY" styleClass="stat-label"/>
+                    <Label fx:id="accuracyLabel" text="0.0%" styleClass="stat-value-success"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="ERRORS" styleClass="stat-label"/>
+                    <Label fx:id="errorCountLabel" text="0" styleClass="stat-value-danger"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="TIME TAKEN" styleClass="stat-label"/>
+                    <Label fx:id="timeTakenLabel" text="00:00" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Character Breakdown -->
+            <VBox spacing="14" styleClass="card">
+                <Label text="Character &amp; Speed Breakdown" styleClass="section-title"/>
+                <HBox spacing="24">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Gross WPM" styleClass="field-label"/>
+                        <Label fx:id="grossWpmLabel" text="0.0 WPM" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Correct Characters" styleClass="field-label"/>
+                        <Label fx:id="correctCharsLabel" text="0" styleClass="stat-value-success"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Incorrect Characters" styleClass="field-label"/>
+                        <Label fx:id="incorrectCharsLabel" text="0" styleClass="stat-value-danger"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Total Typed" styleClass="field-label"/>
+                        <Label fx:id="totalCharsLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="persistenceLabel" text="Saved to MySQL database." styleClass="info-label"/>
+            </VBox>
+
+            <HBox spacing="14" alignment="CENTER">
+                <Button text="Retry Same Passage" onAction="#handleRetrySame" styleClass="btn-secondary"/>
+                <Button text="New Random Passage" onAction="#handleNewPassage" styleClass="btn-primary"/>
+                <Button text="View History" onAction="#handleViewHistory" styleClass="btn-outline"/>
+                <Button text="Home" onAction="#handleBackHome" styleClass="btn-outline"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

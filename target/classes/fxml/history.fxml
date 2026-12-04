@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.typemaster.controller.HistoryController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <VBox spacing="2">
+                <Label text="TypeMaster" styleClass="brand-title"/>
+                <Label text="Performance History &amp; Leaderboard" styleClass="brand-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary"/>
+            <Button text="Back to Home" onAction="#handleBackHome" styleClass="btn-outline"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="18" maxWidth="960">
+            <padding>
+                <Insets top="24" right="32" bottom="24" left="32"/>
+            </padding>
+
+            <HBox spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="BEST WPM" styleClass="stat-label"/>
+                    <Label fx:id="bestWpmLabel" text="0.0 WPM" styleClass="stat-value-accent"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="BEST ACCURACY" styleClass="stat-label"/>
+                    <Label fx:id="bestAccLabel" text="0.0%" styleClass="stat-value-success"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="AVERAGE WPM" styleClass="stat-label"/>
+                    <Label fx:id="avgWpmLabel" text="0.0 WPM" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="TOTAL TESTS" styleClass="stat-label"/>
+                    <Label fx:id="totalTestsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="modern-tabs" VBox.vgrow="ALWAYS">
+                <Tab text="My Test History">
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="12"/>
+                        </padding>
+                        <Label fx:id="historyNoticeLabel" text="" styleClass="info-label"/>
+                        <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
+                                <TableColumn fx:id="colPassage" text="Passage" prefWidth="210"/>
+                                <TableColumn fx:id="colDifficulty" text="Difficulty" prefWidth="100"/>
+                                <TableColumn fx:id="colDuration" text="Duration" prefWidth="90"/>
+                                <TableColumn fx:id="colWpm" text="Net WPM" prefWidth="100"/>
+                                <TableColumn fx:id="colAccuracy" text="Accuracy %" prefWidth="110"/>
+                                <TableColumn fx:id="colErrors" text="Errors" prefWidth="80"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Global Leaderboard">
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="12"/>
+                        </padding>
+                        <TableView fx:id="leaderboardTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colRank" text="Rank" prefWidth="80"/>
+                                <TableColumn fx:id="colUser" text="User" prefWidth="240"/>
+                                <TableColumn fx:id="colBestWpm" text="Best WPM" prefWidth="150"/>
+                                <TableColumn fx:id="colBestAcc" text="Best Accuracy %" prefWidth="160"/>
+                                <TableColumn fx:id="colTestsCount" text="Tests Completed" prefWidth="160"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

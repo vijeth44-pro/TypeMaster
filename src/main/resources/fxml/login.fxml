@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.typemaster.controller.LoginController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <VBox spacing="2">
+                <Label text="TypeMaster" styleClass="brand-title"/>
+                <Label text="Typing Speed Test &amp; Performance Tracker" styleClass="brand-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dbStatusLabel" text="Checking DB..." styleClass="badge-offline"/>
+            <Button fx:id="retryDbButton" text="Retry DB" onAction="#handleRetryDb" styleClass="btn-outline"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="16">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <VBox maxWidth="460" spacing="16" styleClass="card">
+                <VBox spacing="4">
+                    <Label fx:id="cardTitleLabel" text="Welcome to TypeMaster" styleClass="section-title"/>
+                    <Label fx:id="cardSubtitleLabel"
+                           text="Sign in to track your WPM and accuracy history, or jump straight into Guest Mode."
+                           wrapText="true" styleClass="brand-subtitle"/>
+                </VBox>
+
+                <TabPane fx:id="authTabPane" tabClosingPolicy="UNAVAILABLE" styleClass="modern-tabs">
+                    <Tab fx:id="loginTab" text="Sign In">
+                        <VBox spacing="12">
+                            <padding>
+                                <Insets top="16" right="2" bottom="6" left="2"/>
+                            </padding>
+                            <VBox spacing="5">
+                                <Label text="Username or Email" styleClass="field-label"/>
+                                <TextField fx:id="loginIdentifierField" promptText="Enter username or email"/>
+                            </VBox>
+                            <VBox spacing="5">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Password" styleClass="field-label"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Forgot password?" onAction="#handleOpenForgotPassword" styleClass="btn-link"/>
+                                </HBox>
+                                <PasswordField fx:id="loginPasswordField" promptText="Enter password"/>
+                            </VBox>
+                            <Button text="Sign In" onAction="#handleLogin" maxWidth="Infinity" styleClass="btn-primary"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab fx:id="registerTab" text="Create Account">
+                        <VBox spacing="11">
+                            <padding>
+                                <Insets top="16" right="2" bottom="6" left="2"/>
+                            </padding>
+                            <VBox spacing="4">
+                                <Label text="Username" styleClass="field-label"/>
+                                <TextField fx:id="regUsernameField" promptText="3-50 characters (letters, digits, _, .)"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Email" styleClass="field-label"/>
+                                <TextField fx:id="regEmailField" promptText="you@example.com"/>
+                            </VBox>
+                            <HBox spacing="10">
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Password" styleClass="field-label"/>
+                                    <PasswordField fx:id="regPasswordField" promptText="Min 6 characters"/>
+                                </VBox>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Confirm Password" styleClass="field-label"/>
+                                    <PasswordField fx:id="regConfirmField" promptText="Repeat password"/>
+                                </VBox>
+                            </HBox>
+                            <VBox spacing="4">
+                                <Label text="Account Role" styleClass="field-label"/>
+                                <ComboBox fx:id="regRoleCombo" maxWidth="Infinity"/>
+                            </VBox>
+                            <Button text="Create Account" onAction="#handleRegister" maxWidth="Infinity" styleClass="btn-primary"/>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+
+                <!-- Inline Forgot / Reset Password Panel -->
+                <VBox fx:id="resetPasswordBox" spacing="11" managed="false" visible="false">
+                    <VBox spacing="4">
+                        <Label text="Username" styleClass="field-label"/>
+                        <TextField fx:id="resetUsernameField" promptText="Enter your account username"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Registered Email" styleClass="field-label"/>
+                        <TextField fx:id="resetEmailField" promptText="Enter the email registered with this account"/>
+                    </VBox>
+                    <HBox spacing="10">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="New Password" styleClass="field-label"/>
+                            <PasswordField fx:id="resetNewPasswordField" promptText="Min 6 characters"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Confirm Password" styleClass="field-label"/>
+                            <PasswordField fx:id="resetConfirmPasswordField" promptText="Repeat new password"/>
+                        </VBox>
+                    </HBox>
+                    <Button text="Reset Password" onAction="#handleResetPassword" maxWidth="Infinity" styleClass="btn-primary"/>
+                    <HBox alignment="CENTER">
+                        <Button text="Back to Sign In" onAction="#handleBackToSignIn" styleClass="btn-link"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="feedbackLabel" wrapText="true" managed="false" visible="false" styleClass="error-label"/>
+
+                <Separator/>
+
+                <Button text="Continue as Guest (No Login Required)" onAction="#handleGuestLogin"
+                        maxWidth="Infinity" styleClass="btn-secondary"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
