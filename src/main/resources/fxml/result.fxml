@@ -79,8 +79,6 @@
                         <Label fx:id="totalCharsLabel" text="0" styleClass="stat-value"/>
                     </VBox>
                 </HBox>
-
-                <Label fx:id="persistenceLabel" text="Saved to MySQL database." styleClass="info-label"/>
             </VBox>
 
             <HBox spacing="14" alignment="CENTER">

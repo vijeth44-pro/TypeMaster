@@ -58,7 +58,7 @@ public class HomeController {
 
         // Polymorphic dashboard message from User subclass (Student, Admin, or GuestUser)
         welcomeLabel.setText(currentUser.showDashboard());
-        userBadgeLabel.setText(currentUser.getUsername() + " · " + currentUser.getRole().getDisplayName());
+        userBadgeLabel.setText(currentUser.getUsername());
 
         boolean isAdmin = currentUser.canManagePassages();
         managePassagesButton.setVisible(isAdmin);

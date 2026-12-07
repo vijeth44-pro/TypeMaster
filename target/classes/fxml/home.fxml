@@ -19,7 +19,7 @@
                 <Label text="Home" styleClass="brand-subtitle"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="userBadgeLabel" text="Student" styleClass="badge-role"/>
+            <Label fx:id="userBadgeLabel" text="" styleClass="badge-role"/>
             <Button text="History &amp; Leaderboard" onAction="#handleOpenHistory" styleClass="btn-outline"/>
             <Button fx:id="managePassagesButton" text="Manage Passages" onAction="#handleOpenAdminPassages"
                     styleClass="btn-secondary" managed="false" visible="false"/>

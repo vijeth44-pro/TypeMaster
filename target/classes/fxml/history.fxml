@@ -57,11 +57,9 @@
                         <padding>
                             <Insets top="12"/>
                         </padding>
-                        <Label fx:id="historyNoticeLabel" text="" styleClass="info-label"/>
                         <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
-                                <TableColumn fx:id="colPassage" text="Passage" prefWidth="210"/>
                                 <TableColumn fx:id="colDifficulty" text="Difficulty" prefWidth="100"/>
                                 <TableColumn fx:id="colDuration" text="Duration" prefWidth="90"/>
                                 <TableColumn fx:id="colWpm" text="Net WPM" prefWidth="100"/>

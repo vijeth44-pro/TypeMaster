@@ -1,6 +1,5 @@
 package com.typemaster.controller;
 
-import com.typemaster.dao.DatabaseManager;
 import com.typemaster.model.LeaderboardEntry;
 import com.typemaster.model.TestResult;
 import com.typemaster.model.User;
@@ -26,11 +25,9 @@ public class HistoryController {
     @FXML private Label bestAccLabel;
     @FXML private Label avgWpmLabel;
     @FXML private Label totalTestsLabel;
-    @FXML private Label historyNoticeLabel;
 
     @FXML private TableView<TestResult> historyTable;
     @FXML private TableColumn<TestResult, String> colDate;
-    @FXML private TableColumn<TestResult, String> colPassage;
     @FXML private TableColumn<TestResult, String> colDifficulty;
     @FXML private TableColumn<TestResult, String> colDuration;
     @FXML private TableColumn<TestResult, Double> colWpm;
@@ -49,7 +46,6 @@ public class HistoryController {
     @FXML
     public void initialize() {
         colDate.setCellValueFactory(new PropertyValueFactory<>("formattedDate"));
-        colPassage.setCellValueFactory(new PropertyValueFactory<>("passageTitle"));
         colDifficulty.setCellValueFactory(new PropertyValueFactory<>("difficultyLabel"));
         colDuration.setCellValueFactory(new PropertyValueFactory<>("formattedDuration"));
         colWpm.setCellValueFactory(new PropertyValueFactory<>("wpm"));
@@ -77,14 +73,6 @@ public class HistoryController {
 
         List<TestResult> history = resultService.getUserHistory(user, ctx.getSessionHistory());
         historyTable.setItems(FXCollections.observableArrayList(history));
-
-        if (user.isGuest()) {
-            historyNoticeLabel.setText("Showing attempts from your current Guest session. Sign in to persist history across sessions.");
-        } else if (!DatabaseManager.getInstance().isAvailable()) {
-            historyNoticeLabel.setText("MySQL is currently offline — showing in-memory session attempts.");
-        } else {
-            historyNoticeLabel.setText("Showing saved MySQL history for " + user.getUsername() + ".");
-        }
 
         List<LeaderboardEntry> leaderboard = resultService.getLeaderboard(20);
         leaderboardTable.setItems(FXCollections.observableArrayList(leaderboard));

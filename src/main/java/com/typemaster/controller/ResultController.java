@@ -24,7 +24,6 @@ public class ResultController {
     @FXML private Label correctCharsLabel;
     @FXML private Label incorrectCharsLabel;
     @FXML private Label totalCharsLabel;
-    @FXML private Label persistenceLabel;
 
     private final PassageService passageService = new PassageService();
 
@@ -55,14 +54,6 @@ public class ResultController {
         correctCharsLabel.setText(String.valueOf(result.getCorrectChars()));
         incorrectCharsLabel.setText(String.valueOf(result.getIncorrectChars()));
         totalCharsLabel.setText(String.valueOf(result.getTotalChars()));
-
-        if (result.isPersisted()) {
-            persistenceLabel.setText("Saved to MySQL database (Result ID #" + result.getResultId() + ").");
-        } else if (SessionContext.getInstance().getCurrentUser().isGuest()) {
-            persistenceLabel.setText("Guest mode: kept in current session history only (sign in to persist to MySQL).");
-        } else {
-            persistenceLabel.setText("MySQL offline: result kept in current session memory.");
-        }
     }
 
     @FXML
