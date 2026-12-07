@@ -12,13 +12,11 @@
             fx:controller="com.typemaster.controller.ResultController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
-            <VBox spacing="2">
-                <Label text="TypeMaster" styleClass="brand-title"/>
-                <Label text="Test Result Summary" styleClass="brand-subtitle"/>
-            </VBox>
+            <Label text="TypeMaster" styleClass="brand-title"/>
+            <Label text="Result" styleClass="badge-role"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="History &amp; Leaderboard" onAction="#handleViewHistory" styleClass="btn-outline"/>
-            <Button text="Back to Home" onAction="#handleBackHome" styleClass="btn-outline"/>
+            <Button text="History" onAction="#handleViewHistory" styleClass="btn-outline"/>
+            <Button text="Home" onAction="#handleBackHome" styleClass="btn-outline"/>
         </HBox>
     </top>
 

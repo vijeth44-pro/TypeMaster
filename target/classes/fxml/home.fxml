@@ -14,14 +14,11 @@
             fx:controller="com.typemaster.controller.HomeController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
-            <VBox spacing="2">
-                <Label text="TypeMaster" styleClass="brand-title"/>
-                <Label text="Home" styleClass="brand-subtitle"/>
-            </VBox>
+            <Label text="TypeMaster" styleClass="brand-title"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="userBadgeLabel" text="" styleClass="badge-role"/>
-            <Button text="History &amp; Leaderboard" onAction="#handleOpenHistory" styleClass="btn-outline"/>
-            <Button fx:id="managePassagesButton" text="Manage Passages" onAction="#handleOpenAdminPassages"
+            <Button text="History" onAction="#handleOpenHistory" styleClass="btn-outline"/>
+            <Button fx:id="managePassagesButton" text="Passages" onAction="#handleOpenAdminPassages"
                     styleClass="btn-secondary" managed="false" visible="false"/>
             <Button text="Logout" onAction="#handleLogout" styleClass="btn-outline"/>
         </HBox>
@@ -34,10 +31,8 @@
             </padding>
 
             <!-- Hero Welcome Banner -->
-            <VBox spacing="6" styleClass="hero-card">
+            <VBox spacing="4" styleClass="hero-card">
                 <Label fx:id="welcomeLabel" text="Welcome back! Ready to improve your typing?" styleClass="hero-title"/>
-                <Label text="Select a duration and difficulty below to start a timed typing session."
-                       styleClass="hero-subtitle"/>
             </VBox>
 
             <!-- Personal Best Stats Row -->

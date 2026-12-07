@@ -17,12 +17,10 @@
             fx:controller="com.typemaster.controller.AdminPassagesController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
-            <VBox spacing="2">
-                <Label text="TypeMaster · Admin" styleClass="brand-title"/>
-                <Label text="Manage Typing Passages" styleClass="brand-subtitle"/>
-            </VBox>
+            <Label text="TypeMaster" styleClass="brand-title"/>
+            <Label text="Admin · Passages" styleClass="badge-role"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Back to Home" onAction="#handleBackHome" styleClass="btn-outline"/>
+            <Button text="Home" onAction="#handleBackHome" styleClass="btn-outline"/>
         </HBox>
     </top>
 

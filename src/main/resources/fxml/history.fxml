@@ -16,13 +16,11 @@
             fx:controller="com.typemaster.controller.HistoryController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
-            <VBox spacing="2">
-                <Label text="TypeMaster" styleClass="brand-title"/>
-                <Label text="Performance History &amp; Leaderboard" styleClass="brand-subtitle"/>
-            </VBox>
+            <Label text="TypeMaster" styleClass="brand-title"/>
+            <Label text="History" styleClass="badge-role"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary"/>
-            <Button text="Back to Home" onAction="#handleBackHome" styleClass="btn-outline"/>
+            <Button text="Home" onAction="#handleBackHome" styleClass="btn-outline"/>
         </HBox>
     </top>
 
@@ -60,6 +58,7 @@
                         <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
+                                <TableColumn fx:id="colPassage" text="Passage" prefWidth="210"/>
                                 <TableColumn fx:id="colDifficulty" text="Difficulty" prefWidth="100"/>
                                 <TableColumn fx:id="colDuration" text="Duration" prefWidth="90"/>
                                 <TableColumn fx:id="colWpm" text="Net WPM" prefWidth="100"/>

@@ -28,6 +28,7 @@ public class HistoryController {
 
     @FXML private TableView<TestResult> historyTable;
     @FXML private TableColumn<TestResult, String> colDate;
+    @FXML private TableColumn<TestResult, String> colPassage;
     @FXML private TableColumn<TestResult, String> colDifficulty;
     @FXML private TableColumn<TestResult, String> colDuration;
     @FXML private TableColumn<TestResult, Double> colWpm;
@@ -46,6 +47,7 @@ public class HistoryController {
     @FXML
     public void initialize() {
         colDate.setCellValueFactory(new PropertyValueFactory<>("formattedDate"));
+        colPassage.setCellValueFactory(new PropertyValueFactory<>("passageTitle"));
         colDifficulty.setCellValueFactory(new PropertyValueFactory<>("difficultyLabel"));
         colDuration.setCellValueFactory(new PropertyValueFactory<>("formattedDuration"));
         colWpm.setCellValueFactory(new PropertyValueFactory<>("wpm"));

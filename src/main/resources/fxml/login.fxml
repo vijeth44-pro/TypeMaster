@@ -18,9 +18,8 @@
             fx:controller="com.typemaster.controller.LoginController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
-            <VBox spacing="2">
+            <VBox spacing="1">
                 <Label text="TypeMaster" styleClass="brand-title"/>
-                <Label text="Typing Speed Test &amp; Performance Tracker" styleClass="brand-subtitle"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="dbStatusLabel" text="Checking DB..." styleClass="badge-offline"/>
@@ -34,11 +33,11 @@
                 <Insets top="24" right="24" bottom="24" left="24"/>
             </padding>
 
-            <VBox maxWidth="460" spacing="16" styleClass="card">
-                <VBox spacing="4">
+            <VBox maxWidth="440" spacing="14" styleClass="card">
+                <VBox spacing="3">
                     <Label fx:id="cardTitleLabel" text="Welcome to TypeMaster" styleClass="section-title"/>
                     <Label fx:id="cardSubtitleLabel"
-                           text="Sign in to track your WPM and accuracy history, or jump straight into Guest Mode."
+                           text="Sign in to save your scores, or practice freely as Guest."
                            wrapText="true" styleClass="brand-subtitle"/>
                 </VBox>
 

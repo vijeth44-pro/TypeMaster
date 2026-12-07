@@ -25,12 +25,12 @@ import javafx.scene.text.TextFlow;
  */
 public class TestController {
 
-    private static final Color COLOR_CORRECT = Color.web("#16a34a");
-    private static final Color COLOR_INCORRECT = Color.web("#dc2626");
-    private static final Color COLOR_CURRENT = Color.web("#4f46e5");
-    private static final Color COLOR_UNTYPED = Color.web("#64748b");
-    private static final Font PASSAGE_FONT = Font.font("Consolas", 18);
-    private static final Font CURRENT_CHAR_FONT = Font.font("Consolas", FontWeight.BOLD, 18);
+    private static final Color COLOR_CORRECT = Color.web("#15803D");
+    private static final Color COLOR_INCORRECT = Color.web("#DC2626");
+    private static final Color COLOR_CURRENT = Color.web("#4338CA");
+    private static final Color COLOR_UNTYPED = Color.web("#71717A");
+    private static final Font PASSAGE_FONT = Font.font("Consolas", 19);
+    private static final Font CURRENT_CHAR_FONT = Font.font("Consolas", FontWeight.BOLD, 19);
 
     @FXML private Label passageMetaLabel;
     @FXML private Label passageTitleLabel;
@@ -69,7 +69,7 @@ public class TestController {
             updateTelemetry(metrics);
 
             if (session.getTimerManager().hasStarted()) {
-                promptStatusLabel.setText("Typing in progress — keep your eyes on the passage!");
+                promptStatusLabel.setText("Typing in progress...");
             }
 
             if (session.isCompleted()) {
@@ -106,7 +106,7 @@ public class TestController {
         passageMetaLabel.setText(chosen.getDifficulty().getDisplayName()
                 + " · " + ctx.getSelectedDurationSeconds() + "s · "
                 + ctx.getSelectedScoringStrategy().getName());
-        promptStatusLabel.setText("Start typing below — timer begins on your first keystroke.");
+        promptStatusLabel.setText("Timer starts on first keystroke");
 
         typingInputArea.setDisable(false);
         typingInputArea.clear();
